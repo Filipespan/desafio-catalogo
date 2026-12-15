@@ -1,0 +1,82 @@
+<h1>Seu pedido</h1>
+
+@if (!carrinho.itens().length) {
+  <app-recado
+    titulo="Seu pedido está vazio"
+    texto="Escolha os produtos no catálogo e eles aparecem aqui."
+  >
+    <a class="botao" routerLink="/">Ver o catálogo</a>
+  </app-recado>
+} @else if (pedido.carregando()) {
+  <p role="status">Carregando seu pedido…</p>
+  <div class="esqueleto espera" aria-hidden="true"></div>
+} @else if (pedido.erro()) {
+  <app-recado
+    role="alert"
+    titulo="Não deu para carregar seu pedido"
+    [texto]="erro() + ' Os produtos que você escolheu continuam guardados.'"
+  >
+    <button type="button" class="botao" (click)="pedido.recarregar()">Tentar de novo</button>
+  </app-recado>
+} @else {
+  <div class="colunas">
+    <ul>
+      @for (linha of pedido.linhas(); track linha.produtoId) {
+        <li [attr.data-categoria]="linha.produto?.categoria?.slug ?? ''">
+          <div class="foto">
+            @if (linha.produto; as produto) {
+              <img [src]="produto.imagem" alt="" width="96" height="96" />
+            }
+          </div>
+          <div class="nome">
+            @if (linha.produto; as produto) {
+              <a [routerLink]="['/produtos', produto.slug]">{{ produto.nome }}</a>
+              <span class="apagado numero">{{ produto.precoCentavos | reais }} cada</span>
+            } @else {
+              <span>Produto indisponível</span>
+            }
+          </div>
+          <div class="quantidade">
+            @if (linha.produto && linha.produto.estoque > 0) {
+              <app-quantidade
+                [nome]="linha.produto.nome"
+                [maximo]="linha.produto.estoque"
+                [valor]="linha.quantidade"
+                (valorChange)="carrinho.alterar(linha.produtoId, $event)"
+              />
+            }
+            <button
+              type="button"
+              class="remover"
+              [attr.aria-label]="'Remover ' + (linha.produto?.nome ?? 'produto')"
+              (click)="carrinho.remover(linha.produtoId)"
+            >
+              Remover
+            </button>
+          </div>
+          <p class="subtotal">
+            <span>Subtotal</span>
+            <strong class="numero">{{ linha.subtotalCentavos | reais }}</strong>
+          </p>
+          @if (linha.problema) {
+            <p class="problema" role="alert">{{ linha.problema }}</p>
+          }
+        </li>
+      }
+    </ul>
+
+    <aside>
+      <p class="total">
+        <span>Total</span>
+        <strong class="numero" aria-live="polite">{{ pedido.totalCentavos() | reais }}</strong>
+      </p>
+      @if (pedido.temProblema()) {
+        <p class="problema">Ajuste os produtos marcados para continuar.</p>
+        <button type="button" class="botao" disabled>Revisar pedido</button>
+      } @else {
+        <a class="botao" routerLink="/pedido/revisao">Revisar pedido</a>
+      }
+      <a class="botao botao--claro" routerLink="/">Escolher mais produtos</a>
+    </aside>
+  </div>
+}
