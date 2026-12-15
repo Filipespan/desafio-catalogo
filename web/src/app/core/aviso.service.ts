@@ -13,4 +13,9 @@ export class AvisoService {
     this.texto.set(mensagem);
     this.relogio = setTimeout(() => this.texto.set(null), 4000);
   }
+
+  esconder(): void {
+    clearTimeout(this.relogio);
+    this.texto.set(null);
+  }
 }
