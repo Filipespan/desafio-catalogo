@@ -20,7 +20,7 @@ FROM base
 ENV NODE_ENV=production
 COPY package.json package-lock.json ./
 COPY prisma ./prisma
-RUN npm ci --omit=dev && npx prisma generate
+RUN npm ci --omit=dev
 COPY --from=compilacao /app/dist ./dist
 USER node
 EXPOSE 3333
