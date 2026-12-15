@@ -1,0 +1,21 @@
+name: catalogo
+
+services:
+  banco:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: catalogo
+      POSTGRES_PASSWORD: ${SENHA_BANCO:-catalogo}
+      POSTGRES_DB: catalogo
+    ports:
+      - "${PORTA_BANCO:-5433}:5432"
+    volumes:
+      - dados-banco:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catalogo -d catalogo"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  dados-banco:
