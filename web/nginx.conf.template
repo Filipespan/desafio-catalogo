@@ -1,0 +1,19 @@
+server {
+  listen 80;
+  root /usr/share/nginx/html;
+
+  location /api/ {
+    # Com a variável, o nginx procura o endereço da API a cada pedido, e não só ao ligar.
+    # Sem isso, recriar o contêiner da API derrubaria a tela.
+    resolver ${NGINX_LOCAL_RESOLVERS} valid=10s;
+    set $api ${API_URL};
+    proxy_pass $api;
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  }
+
+  # Endereços como /produtos/cafe-serra-azul são do Angular: entrega o index e ele abre a tela.
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+}
