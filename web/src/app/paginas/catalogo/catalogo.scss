@@ -1,0 +1,113 @@
+.abertura {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+
+  @media (min-width: 60rem) {
+    grid-template-columns: 1fr 26rem;
+    align-items: end;
+    gap: 3rem;
+    margin-block: 1rem 1.75rem;
+  }
+}
+
+.categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 2px solid transparent;
+    border-radius: 2rem;
+    background: var(--fundo, var(--neblina));
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--linha);
+    }
+
+    &[aria-current] {
+      border-color: var(--tinta);
+      font-weight: 700;
+    }
+  }
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: 2rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 45rem) {
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 2.5rem 1.5rem;
+  }
+}
+
+.vaga {
+  aspect-ratio: 3 / 4;
+}
+
+.produto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  h2 {
+    margin-top: 0.75rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1.25;
+  }
+
+  /* O link do nome cobre o cartão todo; o botão fica por cima dele. */
+  h2 a {
+    text-decoration: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  &:hover h2 a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .botao {
+    position: relative;
+    margin-top: auto;
+  }
+}
+
+.produto__foto {
+  padding: 12%;
+  border-radius: 0.5rem;
+  background: var(--fundo);
+}
+
+.produto__preco {
+  margin: 0.25rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.produto__estoque {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.5rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.9375rem;
+}
