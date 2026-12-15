@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Categoria {
+  id       Int       @id @default(autoincrement())
+  nome     String    @unique
+  slug     String    @unique
+  produtos Produto[]
+
+  @@map("categorias")
+}
+
+model Produto {
+  id            Int          @id @default(autoincrement())
+  sku           String       @unique
+  slug          String       @unique
+  nome          String
+  /// Nome sem acento e em minúsculas, para "cafe" encontrar "Café".
+  nomeBusca     String       @map("nome_busca")
+  descricao     String
+  /// Dinheiro em centavos: número inteiro não tem erro de arredondamento.
+  precoCentavos Int          @map("preco_centavos")
+  estoque       Int
+  imagem        String
+  categoriaId   Int          @map("categoria_id")
+  categoria     Categoria    @relation(fields: [categoriaId], references: [id])
+  itens         ItemPedido[]
+
+  @@index([categoriaId])
+  @@map("produtos")
+}
+
+model Vendedor {
+  id        Int      @id @default(autoincrement())
+  nome      String
+  email     String   @unique
+  senhaHash String   @map("senha_hash")
+  pedidos   Pedido[]
+
+  @@map("vendedores")
+}
+
+model Pedido {
+  id                Int          @id @default(autoincrement())
+  /// Vai no link do pedido. É aleatório para ninguém adivinhar o dos outros.
+  codigo            String       @unique @default(uuid())
+  /// Única no banco: a mesma finalização enviada duas vezes gera um pedido só.
+  chaveIdempotencia String       @unique @map("chave_idempotencia")
+  totalCentavos     Int          @map("total_centavos")
+  clienteNome       String       @map("cliente_nome")
+  clienteTelefone   String       @map("cliente_telefone")
+  clienteEmail      String?      @map("cliente_email")
+  criadoEm          DateTime     @default(now()) @map("criado_em")
+  /// Vazio quando o próprio cliente fez a compra.
+  vendedorId        Int?         @map("vendedor_id")
+  vendedor          Vendedor?    @relation(fields: [vendedorId], references: [id])
+  itens             ItemPedido[]
+
+  @@index([criadoEm])
+  @@map("pedidos")
+}
+
+/// Guarda o nome e o preço do dia da compra: se o produto mudar, o pedido não muda.
+model ItemPedido {
+  id               Int     @id @default(autoincrement())
+  nomeProduto      String  @map("nome_produto")
+  precoCentavos    Int     @map("preco_centavos")
+  quantidade       Int
+  subtotalCentavos Int     @map("subtotal_centavos")
+  pedidoId         Int     @map("pedido_id")
+  pedido           Pedido  @relation(fields: [pedidoId], references: [id])
+  produtoId        Int     @map("produto_id")
+  produto          Produto @relation(fields: [produtoId], references: [id])
+
+  @@index([pedidoId])
+  @@map("itens_pedido")
+}
