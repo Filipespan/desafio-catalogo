@@ -1,0 +1,55 @@
+<a class="voltar" routerLink="/">Voltar ao catálogo</a>
+
+@if (produto.isLoading()) {
+  <p role="status">Carregando produto…</p>
+  <div class="esqueleto espera" aria-hidden="true"></div>
+} @else if (produto.error()) {
+  <app-recado
+    role="alert"
+    [titulo]="naoExiste() ? 'Este produto não está no catálogo' : 'Não deu para carregar o produto'"
+    [texto]="erro()"
+  >
+    @if (naoExiste()) {
+      <a class="botao" routerLink="/">Ver o catálogo</a>
+    } @else {
+      <button type="button" class="botao" (click)="produto.reload()">Tentar de novo</button>
+    }
+  </app-recado>
+} @else if (produto.hasValue()) {
+  @let item = produto.value();
+  <article [attr.data-categoria]="item.categoria.slug">
+    <div class="foto">
+      <img [src]="item.imagem" [alt]="'Ilustração: ' + item.nome" width="400" height="400" />
+    </div>
+
+    <div class="dados">
+      <a class="categoria" routerLink="/" [queryParams]="{ categoria: item.categoria.slug }">{{
+        item.categoria.nome
+      }}</a>
+      <h1>{{ item.nome }}</h1>
+      <p class="preco numero">{{ item.precoCentavos | reais }}</p>
+      <p class="descricao">{{ item.descricao }}</p>
+      <p>
+        <app-estoque [quantidade]="item.estoque" />
+        @if (sessao.ehVendedor()) {
+          <span class="apagado codigo">Código {{ item.sku }}</span>
+        }
+      </p>
+
+      @if (restante() > 0) {
+        <div class="comprar">
+          <app-quantidade [nome]="item.nome" [maximo]="restante()" [(valor)]="quantidade" />
+          <button type="button" class="botao" (click)="adicionar(item)">Adicionar ao pedido</button>
+        </div>
+      } @else if (noPedido() > 0) {
+        <p>Todas as unidades disponíveis já estão no seu pedido.</p>
+      }
+      @if (noPedido() > 0) {
+        <p>
+          No pedido: <strong>{{ noPedido() }}</strong>.
+          <a class="voltar" routerLink="/pedido">Ver pedido</a>
+        </p>
+      }
+    </div>
+  </article>
+}

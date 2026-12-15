@@ -1,0 +1,58 @@
+.espera {
+  height: 24rem;
+}
+
+article {
+  display: grid;
+  gap: 1.5rem;
+
+  @media (min-width: 45rem) {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+}
+
+.foto {
+  display: grid;
+  place-items: center;
+  padding: 8%;
+  border-radius: 0.5rem;
+  background: var(--fundo);
+
+  img {
+    width: min(100%, 26rem);
+  }
+}
+
+.categoria {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-underline-offset: 0.25em;
+}
+
+.preco {
+  margin: 0.75rem 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.descricao {
+  max-width: 48ch;
+}
+
+.codigo {
+  margin-left: 1rem;
+}
+
+.comprar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+
+  .botao {
+    flex: 1 1 12rem;
+  }
+}
