@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { vendedorGuard } from './core/vendedor.guard';
 
 /** Cada tela só é baixada quando a pessoa abre. */
 export const routes: Routes = [
@@ -31,6 +32,18 @@ export const routes: Routes = [
     path: 'meus-pedidos',
     title: 'Meus pedidos | Pé de Serra',
     loadComponent: () => import('./paginas/meus-pedidos/meus-pedidos').then((m) => m.MeusPedidos),
+  },
+  {
+    path: 'vendedor/entrar',
+    title: 'Entrar como vendedor | Pé de Serra',
+    loadComponent: () => import('./paginas/entrar/entrar').then((m) => m.Entrar),
+  },
+  {
+    path: 'vendedor/pedidos',
+    title: 'Pedidos | Pé de Serra',
+    canActivate: [vendedorGuard],
+    loadComponent: () =>
+      import('./paginas/pedidos-do-vendedor/pedidos-do-vendedor').then((m) => m.PedidosDoVendedor),
   },
   {
     path: '**',
