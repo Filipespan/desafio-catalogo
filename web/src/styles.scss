@@ -1,0 +1,242 @@
+@use '@fontsource-variable/familjen-grotesk';
+
+:root {
+  --tinta: #16302a;
+  --apagado: #4b625c;
+  --mata: #1f6b52;
+  --mata-escura: #17513e;
+  --sol: #f4b93a;
+  --alerta: #b01f36;
+  --neblina: #eaf1ef;
+  --linha: #c5d3cf;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--tinta);
+  font-family: 'Familjen Grotesk Variable', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.875rem, 1.4rem + 2.2vw, 3rem);
+}
+
+h2 {
+  font-size: 1.375rem;
+}
+
+p {
+  max-width: 65ch;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid #2f6fa8;
+  outline-offset: 2px;
+}
+
+.largura {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.numero {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.apagado {
+  color: var(--apagado);
+}
+
+.problema {
+  color: var(--alerta);
+  font-weight: 600;
+}
+
+/* Cada categoria tem a sua cor, no filtro e atrás do produto. */
+[data-categoria] {
+  --fundo: var(--neblina);
+}
+[data-categoria='cafes'] {
+  --fundo: #bfdcec;
+}
+[data-categoria='preparo'] {
+  --fundo: #fbdf9b;
+}
+[data-categoria='xicaras-e-copos'] {
+  --fundo: #bfe3cf;
+}
+[data-categoria='acessorios'] {
+  --fundo: #f7c9cd;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--mata);
+  border-radius: 0.5rem;
+  background: var(--mata);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--mata-escura);
+    background: var(--mata-escura);
+  }
+
+  &:disabled {
+    border-color: var(--linha);
+    background: var(--neblina);
+    color: var(--apagado);
+    cursor: not-allowed;
+  }
+}
+
+.botao--claro {
+  background: #fff;
+  color: var(--mata-escura);
+
+  &:hover {
+    background: var(--neblina);
+  }
+}
+
+.campo {
+  display: grid;
+  gap: 0.35rem;
+
+  label {
+    font-weight: 600;
+  }
+
+  small {
+    font-size: 0.9375rem;
+  }
+}
+
+.entrada {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.9rem;
+  border: 2px solid var(--tinta);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+
+  &[aria-invalid='true'] {
+    border-color: var(--alerta);
+  }
+}
+
+.voltar {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-bottom: 0.5rem;
+  text-underline-offset: 0.25em;
+}
+
+.esqueleto {
+  border-radius: 0.5rem;
+  background: var(--neblina);
+  animation: pulsar 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes pulsar {
+  to {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Usada em "Meus pedidos" e na lista do vendedor. A linha inteira abre o pedido. */
+.lista-de-pedidos {
+  margin: 1rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--linha);
+  list-style: none;
+
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.1rem 1rem;
+    padding: 1rem 0.5rem;
+    border-bottom: 1px solid var(--linha);
+
+    &:hover {
+      background: var(--neblina);
+    }
+  }
+
+  a {
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  strong {
+    grid-area: 1 / 2;
+  }
+}

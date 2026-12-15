@@ -1,0 +1,186 @@
+:host {
+  display: block;
+}
+
+.pular {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 3;
+  padding: 0.75rem 1rem;
+  background: var(--tinta);
+  color: #fff;
+
+  &:focus {
+    top: 0;
+  }
+}
+
+.perfil {
+  background: var(--neblina);
+  font-size: 0.9375rem;
+
+  a,
+  button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.5rem;
+    margin-right: -0.5rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+}
+
+.perfil--vendedor {
+  background: var(--sol);
+}
+
+.perfil__linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #fff;
+  border-bottom: 2px solid var(--tinta);
+}
+
+.topo__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 2rem;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 4rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 0.25rem;
+  margin-right: auto;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow: inset 0 0 0 transparent;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+
+    &.ativo {
+      box-shadow: inset 0 -3px 0 var(--mata);
+    }
+  }
+}
+
+.sacola {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem 0 0.9rem;
+  border-radius: 2rem;
+  background: var(--mata);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    background: var(--mata-escura);
+  }
+
+  b {
+    min-width: 1.75rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 1rem;
+    background: #fff;
+    color: var(--mata-escura);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+main {
+  padding-block: 1.5rem 6rem;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.aviso {
+  position: fixed;
+  inset: auto 1rem 1rem;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+
+  p {
+    margin: 0;
+    padding: 0.5rem 0.75rem 0.5rem 1.25rem;
+    border-radius: 0.5rem;
+    background: var(--tinta);
+    color: #fff;
+    pointer-events: auto;
+    animation: subir 0.2s ease-out;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.5rem;
+    color: var(--sol);
+    font-weight: 600;
+  }
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(1rem);
+    opacity: 0;
+  }
+}
+
+/* No celular, o menu desce para uma segunda linha e continua inteiro na tela. */
+@media (max-width: 43.75rem) {
+  .marca {
+    margin-right: auto;
+    min-height: 3.75rem;
+    font-size: 1.25rem;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    margin-inline: -0.75rem;
+  }
+}

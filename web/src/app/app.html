@@ -1,0 +1,78 @@
+<a class="pular" href="#conteudo" (click)="$event.preventDefault(); conteudo.focus()"
+  >Ir para o conteúdo</a
+>
+
+<div class="perfil" [class.perfil--vendedor]="sessao.ehVendedor()">
+  <div class="largura perfil__linha">
+    @if (sessao.ehVendedor()) {
+      <span
+        >Vendedor: <strong>{{ sessao.nome() }}</strong></span
+      >
+      <button type="button" (click)="sair()">Sair</button>
+    } @else {
+      <span>Você está como <strong>cliente</strong></span>
+      <a routerLink="/vendedor/entrar">Sou vendedor</a>
+    }
+  </div>
+</div>
+
+<header class="topo">
+  <div class="largura topo__linha">
+    <a class="marca" routerLink="/" aria-label="Pé de Serra, ir para o catálogo">
+      <img src="favicon.svg" alt="" width="36" height="36" />
+      <span>Pé de Serra</span>
+    </a>
+
+    <nav aria-label="Principal">
+      <a
+        routerLink="/"
+        routerLinkActive="ativo"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{
+          paths: 'exact',
+          queryParams: 'ignored',
+          fragment: 'ignored',
+          matrixParams: 'ignored',
+        }"
+        >Catálogo</a
+      >
+      @if (sessao.ehVendedor()) {
+        <a routerLink="/vendedor/pedidos" routerLinkActive="ativo" ariaCurrentWhenActive="page"
+          >Pedidos</a
+        >
+      } @else {
+        <a routerLink="/meus-pedidos" routerLinkActive="ativo" ariaCurrentWhenActive="page"
+          >Meus pedidos</a
+        >
+      }
+    </nav>
+
+    <a
+      class="sacola"
+      routerLink="/pedido"
+      [attr.aria-label]="'Ver pedido, itens: ' + carrinho.totalDeItens()"
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path
+          d="M5 8h14l1 13H4L5 8Zm4 0V6a3 3 0 0 1 6 0v2"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span>Pedido</span>
+      <b>{{ carrinho.totalDeItens() }}</b>
+    </a>
+  </div>
+</header>
+
+<main #conteudo id="conteudo" class="largura" tabindex="-1">
+  <router-outlet />
+</main>
+
+<div class="aviso" role="status">
+  @if (aviso.mensagem(); as mensagem) {
+    <p>{{ mensagem }} <a routerLink="/pedido">Ver pedido</a></p>
+  }
+</div>
