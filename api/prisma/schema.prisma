@@ -48,6 +48,8 @@ model Vendedor {
 
 model Pedido {
   id                Int          @id @default(autoincrement())
+  /// Número curto, para falar por telefone.
+  numero            Int          @unique @default(autoincrement())
   /// Vai no link do pedido. É aleatório para ninguém adivinhar o dos outros.
   codigo            String       @unique @default(uuid())
   /// Única no banco: a mesma finalização enviada duas vezes gera um pedido só.
