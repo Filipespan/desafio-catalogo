@@ -1,0 +1,111 @@
+<a class="voltar" routerLink="/pedido">Voltar ao pedido</a>
+<h1>Revise antes de finalizar</h1>
+
+@if (!carrinho.itens().length) {
+  <app-recado
+    titulo="Seu pedido está vazio"
+    texto="Escolha os produtos no catálogo para finalizar um pedido."
+  >
+    <a class="botao" routerLink="/">Ver o catálogo</a>
+  </app-recado>
+} @else if (pedido.carregando()) {
+  <p role="status">Carregando seu pedido…</p>
+  <div class="esqueleto espera" aria-hidden="true"></div>
+} @else if (pedido.erro()) {
+  <app-recado role="alert" titulo="Não deu para carregar seu pedido" [texto]="erroDaLista()">
+    <button type="button" class="botao" (click)="pedido.recarregar()">Tentar de novo</button>
+  </app-recado>
+} @else {
+  <div class="colunas">
+    <section aria-labelledby="titulo-itens">
+      <h2 id="titulo-itens">Produtos</h2>
+      <ul>
+        @for (linha of pedido.linhas(); track linha.produtoId) {
+          <li>
+            <span class="nome">{{ linha.produto?.nome ?? 'Produto indisponível' }}</span>
+            <strong class="numero">{{ linha.subtotalCentavos | reais }}</strong>
+            @if (linha.produto) {
+              <span class="apagado numero"
+                >{{ linha.quantidade }} × {{ linha.produto.precoCentavos | reais }}</span
+              >
+            }
+            @if (linha.problema) {
+              <span class="problema">{{ linha.problema }}</span>
+            }
+          </li>
+        }
+      </ul>
+      <p class="total">
+        <span>Total</span> <strong class="numero">{{ pedido.totalCentavos() | reais }}</strong>
+      </p>
+    </section>
+
+    <form
+      [formGroup]="formulario"
+      (ngSubmit)="finalizar()"
+      novalidate
+      aria-labelledby="titulo-dados"
+    >
+      <h2 id="titulo-dados">{{ sessao.ehVendedor() ? 'Dados do cliente' : 'Seus dados' }}</h2>
+      @if (sessao.ehVendedor()) {
+        <p>O pedido fica registrado por {{ sessao.nome() }}.</p>
+      }
+
+      <div class="campo">
+        <label for="nome">Nome</label>
+        <input
+          id="nome"
+          class="entrada"
+          formControlName="nome"
+          [autocomplete]="sessao.ehVendedor() ? 'off' : 'name'"
+          [attr.aria-invalid]="invalido('nome')"
+          aria-describedby="erro-nome"
+        />
+        <small id="erro-nome" class="problema">{{
+          invalido('nome') ? 'Informe o nome completo.' : ''
+        }}</small>
+      </div>
+      <div class="campo">
+        <label for="telefone">Telefone com DDD</label>
+        <input
+          id="telefone"
+          class="entrada"
+          type="tel"
+          formControlName="telefone"
+          [autocomplete]="sessao.ehVendedor() ? 'off' : 'tel-national'"
+          [attr.aria-invalid]="invalido('telefone')"
+          aria-describedby="erro-telefone"
+        />
+        <small id="erro-telefone" class="problema">{{
+          invalido('telefone') ? 'Informe o DDD e o número. Ex.: 11 91234-5678.' : ''
+        }}</small>
+      </div>
+      <div class="campo">
+        <label for="email">E-mail (opcional)</label>
+        <input
+          id="email"
+          class="entrada"
+          type="email"
+          formControlName="email"
+          [autocomplete]="sessao.ehVendedor() ? 'off' : 'email'"
+          [attr.aria-invalid]="invalido('email')"
+          aria-describedby="erro-email"
+        />
+        <small id="erro-email" class="problema">{{
+          invalido('email') ? 'Confira o e-mail. Ex.: nome@site.com.' : ''
+        }}</small>
+      </div>
+
+      @if (falha()) {
+        <p class="problema falha" role="alert">{{ falha() }}</p>
+      }
+      @if (pedido.temProblema()) {
+        <a class="botao" routerLink="/pedido">Ajustar o pedido</a>
+      } @else {
+        <button type="submit" class="botao" [disabled]="enviando() || pedido.atualizando()">
+          {{ enviando() ? 'Finalizando…' : 'Finalizar pedido' }}
+        </button>
+      }
+    </form>
+  </div>
+}

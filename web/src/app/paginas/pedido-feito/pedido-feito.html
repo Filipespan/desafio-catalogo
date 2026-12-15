@@ -1,0 +1,70 @@
+@if (pedido.isLoading()) {
+  <p role="status">Carregando pedido…</p>
+  <div class="esqueleto espera" aria-hidden="true"></div>
+} @else if (pedido.error()) {
+  <app-recado
+    role="alert"
+    [titulo]="naoExiste() ? 'Pedido não encontrado' : 'Não deu para carregar o pedido'"
+    [texto]="naoExiste() ? 'Confira se o link está completo.' : erro()"
+  >
+    @if (naoExiste()) {
+      <a class="botao" routerLink="/">Ver o catálogo</a>
+    } @else {
+      <button type="button" class="botao" (click)="pedido.reload()">Tentar de novo</button>
+    }
+  </app-recado>
+} @else if (pedido.hasValue()) {
+  @let feito = pedido.value();
+  <div class="cabeca" [class.cabeca--novo]="acabouDeFazer">
+    <h1>Pedido nº&nbsp;{{ feito.numero }}{{ acabouDeFazer ? ' confirmado' : '' }}</h1>
+    <p>
+      Feito em {{ feito.criadoEm | date: "dd/MM/yyyy 'às' HH:mm"
+      }}{{ feito.vendedor ? ', registrado por ' + feito.vendedor.nome : '' }}.
+      {{
+        sessao.ehVendedor()
+          ? 'Mande o link para o cliente acompanhar.'
+          : 'Guarde o link para consultar quando quiser.'
+      }}
+    </p>
+    <button type="button" class="botao botao--claro" aria-live="polite" (click)="copiarLink()">
+      {{ textoDoBotao() }}
+    </button>
+  </div>
+
+  <div class="colunas">
+    <section aria-labelledby="titulo-itens">
+      <h2 id="titulo-itens">Produtos</h2>
+      <ul>
+        @for (item of feito.itens; track item.produtoId) {
+          <li>
+            <span class="nome">{{ item.nomeProduto }}</span>
+            <strong class="numero">{{ item.subtotalCentavos | reais }}</strong>
+            <span class="apagado numero"
+              >{{ item.quantidade }} × {{ item.precoCentavos | reais }}</span
+            >
+          </li>
+        }
+      </ul>
+      <p class="total">
+        <span>Total</span> <strong class="numero">{{ feito.totalCentavos | reais }}</strong>
+      </p>
+    </section>
+
+    <section aria-labelledby="titulo-cliente">
+      <h2 id="titulo-cliente">Cliente</h2>
+      <dl>
+        <dt>Nome</dt>
+        <dd>{{ feito.clienteNome }}</dd>
+        <dt>Telefone</dt>
+        <dd>{{ feito.clienteTelefone | telefone }}</dd>
+        @if (feito.clienteEmail) {
+          <dt>E-mail</dt>
+          <dd>{{ feito.clienteEmail }}</dd>
+        }
+      </dl>
+      <a class="botao" [routerLink]="sessao.ehVendedor() ? '/vendedor/pedidos' : '/'">{{
+        sessao.ehVendedor() ? 'Ver todos os pedidos' : 'Voltar ao catálogo'
+      }}</a>
+    </section>
+  </div>
+}

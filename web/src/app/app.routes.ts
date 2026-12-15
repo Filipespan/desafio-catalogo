@@ -18,6 +18,21 @@ export const routes: Routes = [
     loadComponent: () => import('./paginas/pedido/pedido').then((m) => m.PaginaDoPedido),
   },
   {
+    path: 'pedido/revisao',
+    title: 'Revisar pedido | Pé de Serra',
+    loadComponent: () => import('./paginas/revisao/revisao').then((m) => m.Revisao),
+  },
+  {
+    path: 'pedidos/:codigo',
+    title: 'Pedido | Pé de Serra',
+    loadComponent: () => import('./paginas/pedido-feito/pedido-feito').then((m) => m.PedidoFeito),
+  },
+  {
+    path: 'meus-pedidos',
+    title: 'Meus pedidos | Pé de Serra',
+    loadComponent: () => import('./paginas/meus-pedidos/meus-pedidos').then((m) => m.MeusPedidos),
+  },
+  {
     path: '**',
     title: 'Página não encontrada | Pé de Serra',
     loadComponent: () => import('./paginas/nao-encontrada').then((m) => m.NaoEncontrada),
