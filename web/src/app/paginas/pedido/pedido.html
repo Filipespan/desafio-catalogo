@@ -22,10 +22,10 @@
   <div class="colunas">
     <ul>
       @for (linha of pedido.linhas(); track linha.produtoId) {
-        <li [attr.data-categoria]="linha.produto?.categoria?.slug ?? ''">
+        <li>
           <div class="foto">
             @if (linha.produto; as produto) {
-              <img [src]="produto.imagem" alt="" width="96" height="96" />
+              <img [src]="produto.imagem" alt="" width="800" height="800" />
             }
           </div>
           <div class="nome">

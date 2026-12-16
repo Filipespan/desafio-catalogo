@@ -16,7 +16,6 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       justify-items: start;
       gap: 0.75rem;
       padding: clamp(1.5rem, 5vw, 3rem);
-      border-radius: 0.5rem;
       background: var(--neblina);
     }
     p {

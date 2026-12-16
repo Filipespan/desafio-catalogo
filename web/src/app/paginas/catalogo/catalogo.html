@@ -1,33 +1,38 @@
-<div class="abertura">
-  <h1>Café, xícaras e tudo para preparar</h1>
-  <app-campo-de-busca
-    rotulo="Buscar pelo nome"
-    exemplo="Ex.: moedor, caneca, 1 kg"
-    [valor]="busca() ?? ''"
-  />
-</div>
-
-@if (categorias.hasValue() && categorias.value().length) {
-  <nav class="categorias" aria-label="Categorias">
-    <a
-      [routerLink]="[]"
-      [queryParams]="{ categoria: null, pagina: null }"
-      queryParamsHandling="merge"
-      [attr.aria-current]="categoria() ? null : 'true'"
-      >Tudo</a
-    >
-    @for (opcao of categorias.value(); track opcao.slug) {
-      <a
-        [routerLink]="[]"
-        [queryParams]="{ categoria: opcao.slug, pagina: null }"
-        queryParamsHandling="merge"
-        [attr.data-categoria]="opcao.slug"
-        [attr.aria-current]="categoria() === opcao.slug ? 'true' : null"
-        >{{ opcao.nome }}</a
+@if (noInicio()) {
+  <section class="banner">
+    <div class="banner__texto">
+      <h1>Do pacote à xícara, tudo para o seu café</h1>
+      <p>Cafés, utensílios e xícaras para fazer em casa ou atrás do balcão.</p>
+      <a class="botao botao--claro" routerLink="/" [queryParams]="{ categoria: 'cafes' }"
+        >Ver os cafés</a
       >
+    </div>
+    <img src="imagens/banner.webp" alt="" width="1400" height="935" fetchpriority="high" />
+  </section>
+
+  <ul class="vitrine">
+    @for (opcao of categorias.lista(); track opcao.slug) {
+      <li>
+        <a routerLink="/" [queryParams]="{ categoria: opcao.slug }">
+          @if (fotoDaCategoria[opcao.slug]; as foto) {
+            <img [src]="foto" alt="" width="800" height="496" />
+          }
+          <span>{{ opcao.nome }}</span>
+        </a>
+      </li>
     }
+  </ul>
+} @else {
+  <nav class="trilha" aria-label="Você está em">
+    <a routerLink="/">Início</a>
+    <span aria-current="page">{{ nomeDaCategoria() ?? (busca() ? 'Busca' : 'Produtos') }}</span>
   </nav>
+  <h1>{{ busca() ? 'Resultados para “' + busca() + '”' : (nomeDaCategoria() ?? 'Produtos') }}</h1>
 }
+
+<h2 [class.so-leitor]="!noInicio()">
+  {{ noInicio() ? 'Todos os produtos' : 'Lista de produtos' }}
+</h2>
 
 @if (produtos.isLoading()) {
   <p role="status">Carregando produtos…</p>
@@ -44,33 +49,12 @@
   @let resultado = produtos.value();
 
   @if (resultado.itens.length) {
-    <p role="status">{{ resultado.total === 1 ? '1 produto' : resultado.total + ' produtos' }}</p>
+    <p class="apagado" role="status">
+      {{ resultado.total === 1 ? '1 produto' : resultado.total + ' produtos' }}
+    </p>
     <ul class="grade">
       @for (produto of resultado.itens; track produto.id) {
-        <li class="produto" [attr.data-categoria]="produto.categoria.slug">
-          <div class="produto__foto">
-            <img [src]="produto.imagem" alt="" width="400" height="400" />
-          </div>
-          <h2>
-            <a [routerLink]="['/produtos', produto.slug]">{{ produto.nome }}</a>
-          </h2>
-          <p class="produto__preco numero">{{ produto.precoCentavos | reais }}</p>
-          <p class="produto__estoque">
-            <app-estoque [quantidade]="produto.estoque" />
-            @if (sessao.ehVendedor()) {
-              <span class="apagado">Código {{ produto.sku }}</span>
-            }
-          </p>
-          <button
-            type="button"
-            class="botao botao--claro"
-            [disabled]="produto.estoque === 0"
-            [attr.aria-label]="'Adicionar ' + produto.nome"
-            (click)="adicionar(produto)"
-          >
-            Adicionar
-          </button>
-        </li>
+        <li><app-cartao-de-produto [produto]="produto" /></li>
       }
     </ul>
     <app-paginas [atual]="resultado.pagina" [total]="resultado.totalDePaginas" />
@@ -80,11 +64,25 @@
       titulo="Nenhum produto encontrado"
       [texto]="
         busca()
-          ? 'Nada com “' + busca() + '” aqui. Tente outro nome ou veja todos os produtos.'
+          ? 'Tente outro nome ou veja todos os produtos.'
           : 'Não há produtos nesta página do catálogo.'
       "
     >
       <a class="botao" routerLink="/">Ver todos os produtos</a>
     </app-recado>
   }
+}
+
+@if (noInicio()) {
+  <section class="balcao">
+    <img src="imagens/lavoura.webp" alt="" width="1400" height="770" loading="lazy" />
+    <div>
+      <h2>Compra para a sua cafeteria?</h2>
+      <p>
+        O Serra Azul e o Espresso da Casa têm pacote de 1 kg. As xícaras vêm em kit de 6, de
+        porcelana reforçada para uso comercial.
+      </p>
+      <a class="botao" routerLink="/" [queryParams]="{ busca: '1 kg' }">Ver pacotes de 1 kg</a>
+    </div>
+  </section>
 }

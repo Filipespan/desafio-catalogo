@@ -1,5 +1,9 @@
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  /* O banner vai de ponta a ponta da janela, e isso não pode criar rolagem para o lado. */
+  overflow-x: clip;
 }
 
 .pular {
@@ -17,14 +21,15 @@
 }
 
 .perfil {
-  background: var(--neblina);
-  font-size: 0.9375rem;
+  background: var(--mata-escura);
+  color: #fff;
+  font-size: 0.875rem;
 
   a,
   button {
     display: inline-flex;
     align-items: center;
-    min-height: 2.75rem;
+    min-height: 2.5rem;
     padding: 0 0.5rem;
     margin-right: -0.5rem;
     border: 0;
@@ -36,10 +41,16 @@
     text-underline-offset: 0.2em;
     cursor: pointer;
   }
+
+  :focus-visible {
+    outline-color: currentColor;
+    outline-offset: -4px;
+  }
 }
 
 .perfil--vendedor {
   background: var(--sol);
+  color: var(--tinta);
 }
 
 .perfil__linha {
@@ -54,84 +65,179 @@
   top: 0;
   z-index: 2;
   background: #fff;
-  border-bottom: 2px solid var(--tinta);
+  border-bottom: 1px solid var(--linha);
 }
 
 .topo__linha {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto minmax(0, 34rem) auto;
+  justify-content: space-between;
   align-items: center;
-  column-gap: 2rem;
+  gap: 0.5rem clamp(1rem, 4vw, 3rem);
+  padding-block: 0.9rem 0.5rem;
 }
 
 .marca {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  min-height: 4rem;
-  font-size: 1.375rem;
+  min-height: 2.75rem;
+  color: var(--mata-escura);
+  font-size: 1.625rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
   text-decoration: none;
+  white-space: nowrap;
 }
 
-nav {
+.atalhos {
   display: flex;
-  gap: 0.25rem;
-  margin-right: auto;
+  gap: 1.25rem;
 
   a {
-    display: inline-flex;
-    align-items: center;
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 0.1rem;
     min-height: 2.75rem;
-    padding: 0 0.75rem;
+    font-size: 0.8125rem;
     font-weight: 500;
     text-decoration: none;
-    box-shadow: inset 0 0 0 transparent;
 
-    &:hover {
+    &:hover span {
       text-decoration: underline;
-      text-underline-offset: 0.3em;
-    }
-
-    &.ativo {
-      box-shadow: inset 0 -3px 0 var(--mata);
+      text-underline-offset: 0.2em;
     }
   }
-}
 
-.sacola {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0 0.5rem 0 0.9rem;
-  border-radius: 2rem;
-  background: var(--mata);
-  color: #fff;
-  font-weight: 600;
-  text-decoration: none;
-
-  &:hover {
-    background: var(--mata-escura);
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linejoin: round;
   }
 
   b {
-    min-width: 1.75rem;
-    padding: 0.15rem 0.4rem;
+    position: absolute;
+    top: -0.35rem;
+    left: calc(50% + 0.35rem);
+    min-width: 1.25rem;
+    padding-inline: 0.3rem;
     border-radius: 1rem;
-    background: #fff;
-    color: var(--mata-escura);
+    background: var(--cereja);
+    color: #fff;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
     text-align: center;
-    font-variant-numeric: tabular-nums;
+  }
+}
+
+.categorias {
+  .largura {
+    display: flex;
+    gap: clamp(1.25rem, 3vw, 2.25rem);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  a {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    border-bottom: 3px solid transparent;
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--linha);
+    }
+
+    &[aria-current] {
+      border-color: var(--mata);
+      font-weight: 700;
+    }
+  }
+
+  :focus-visible {
+    outline-offset: -3px;
   }
 }
 
 main {
-  padding-block: 1.5rem 6rem;
+  flex: 1;
+  padding-block: 1.5rem 5rem;
 
   &:focus {
     outline: none;
+  }
+}
+
+.rodape {
+  background: var(--mata-escura);
+  color: #fff;
+
+  a {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 2.25rem;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+  }
+
+  h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    letter-spacing: 0;
+  }
+
+  p {
+    margin: 0;
+    max-width: 34ch;
+  }
+
+  :focus-visible {
+    outline-color: #fff;
+  }
+}
+
+.rodape__colunas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  padding-block: 3rem 2rem;
+
+  > div {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 48rem) {
+    grid-template-columns: 2fr 1fr 1fr;
+
+    > div {
+      grid-column: auto;
+    }
+  }
+}
+
+.rodape .rodape__marca {
+  margin-bottom: 0.5rem;
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.rodape__nota {
+  padding-bottom: 2rem;
+  font-size: 0.875rem;
+
+  p {
+    max-width: none;
   }
 }
 
@@ -146,8 +252,9 @@ main {
   p {
     margin: 0;
     padding: 0.5rem 0.75rem 0.5rem 1.25rem;
-    border-radius: 0.5rem;
+    border-radius: 0.25rem;
     background: var(--tinta);
+    box-shadow: 0 0.25rem 1.25rem rgb(0 0 0 / 0.3);
     color: #fff;
     pointer-events: auto;
     animation: subir 0.2s ease-out;
@@ -170,17 +277,41 @@ main {
   }
 }
 
-/* No celular, o menu desce para uma segunda linha e continua inteiro na tela. */
-@media (max-width: 43.75rem) {
-  .marca {
-    margin-right: auto;
-    min-height: 3.75rem;
-    font-size: 1.25rem;
+/* No celular, a busca desce para a segunda linha e as categorias rolam para o lado.
+   O topo fica alto demais para acompanhar a tela, então ele rola junto com a página. */
+@media (max-width: 47.99rem) {
+  .so-tela-larga {
+    display: none;
   }
 
-  nav {
-    order: 3;
-    width: 100%;
-    margin-inline: -0.75rem;
+  .topo {
+    position: static;
+  }
+
+  .topo__linha {
+    grid-template-columns: auto auto;
+    padding-top: 0.6rem;
+  }
+
+  .topo__busca {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .marca {
+    gap: 0.4rem;
+    font-size: 1.25rem;
+
+    svg {
+      width: 1.75rem;
+    }
+  }
+
+  .atalhos {
+    gap: 0.9rem;
+
+    a {
+      font-size: 0.75rem;
+    }
   }
 }

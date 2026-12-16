@@ -1,5 +1,3 @@
-<a class="voltar" routerLink="/">Voltar ao catálogo</a>
-
 @if (produto.isLoading()) {
   <p role="status">Carregando produto…</p>
   <div class="esqueleto espera" aria-hidden="true"></div>
@@ -17,24 +15,29 @@
   </app-recado>
 } @else if (produto.hasValue()) {
   @let item = produto.value();
-  <article [attr.data-categoria]="item.categoria.slug">
-    <div class="foto">
-      <img [src]="item.imagem" [alt]="'Ilustração: ' + item.nome" width="400" height="400" />
-    </div>
+  <nav class="trilha" aria-label="Você está em">
+    <a routerLink="/">Início</a>
+    <span
+      ><a routerLink="/" [queryParams]="{ categoria: item.categoria.slug }">{{
+        item.categoria.nome
+      }}</a></span
+    >
+    <span aria-current="page">{{ item.nome }}</span>
+  </nav>
+
+  <article>
+    <img class="foto" [src]="item.imagem" [alt]="item.nome" width="800" height="800" />
 
     <div class="dados">
-      <a class="categoria" routerLink="/" [queryParams]="{ categoria: item.categoria.slug }">{{
-        item.categoria.nome
-      }}</a>
       <h1>{{ item.nome }}</h1>
       <p class="preco numero">{{ item.precoCentavos | reais }}</p>
-      <p class="descricao">{{ item.descricao }}</p>
-      <p>
+      <p class="estoque">
         <app-estoque [quantidade]="item.estoque" />
         @if (sessao.ehVendedor()) {
           <span class="apagado codigo">Código {{ item.sku }}</span>
         }
       </p>
+      <p class="descricao">{{ item.descricao }}</p>
 
       @if (restante() > 0) {
         <div class="comprar">
@@ -50,6 +53,21 @@
           <a class="voltar" routerLink="/pedido">Ver pedido</a>
         </p>
       }
+      <p class="como-comprar">
+        Para finalizar, bastam nome e telefone. No fim, a loja mostra um link para você consultar o
+        pedido quando quiser.
+      </p>
     </div>
   </article>
+
+  @if (parecidos().length) {
+    <section class="parecidos" aria-labelledby="titulo-parecidos">
+      <h2 id="titulo-parecidos">Mais em {{ item.categoria.nome }}</h2>
+      <ul class="grade">
+        @for (outro of parecidos(); track outro.id) {
+          <li><app-cartao-de-produto [produto]="outro" /></li>
+        }
+      </ul>
+    </section>
+  }
 }

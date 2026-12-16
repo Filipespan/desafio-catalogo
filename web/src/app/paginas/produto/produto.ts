@@ -13,8 +13,9 @@ import { RouterLink } from '@angular/router';
 import { AvisoService } from '../../core/aviso.service';
 import { CarrinhoService } from '../../core/carrinho.service';
 import { mensagemDeErro } from '../../core/mensagem-de-erro';
-import { Produto } from '../../core/modelos';
+import { Pagina, Produto } from '../../core/modelos';
 import { SessaoService } from '../../core/sessao.service';
+import { CartaoDeProduto } from '../../ui/cartao-de-produto';
 import { Estoque } from '../../ui/estoque';
 import { Quantidade } from '../../ui/quantidade';
 import { ReaisPipe } from '../../ui/reais.pipe';
@@ -22,7 +23,7 @@ import { Recado } from '../../ui/recado';
 
 @Component({
   selector: 'app-produto',
-  imports: [Estoque, Quantidade, ReaisPipe, Recado, RouterLink],
+  imports: [CartaoDeProduto, Estoque, Quantidade, ReaisPipe, Recado, RouterLink],
   templateUrl: './produto.html',
   styleUrl: './produto.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -41,6 +42,24 @@ export class PaginaDoProduto {
   protected readonly erro = computed(() => mensagemDeErro(this.produto.error()));
   protected readonly naoExiste = computed(
     () => (this.produto.error() as HttpErrorResponse | undefined)?.status === 404,
+  );
+
+  /** Até 4 produtos da mesma categoria. Se esta chamada falhar, a página segue sem eles. */
+  private readonly daCategoria = httpResource<Pagina<Produto>>(() =>
+    this.produto.hasValue()
+      ? {
+          url: '/api/produtos',
+          params: { categoria: this.produto.value().categoria.slug, porPagina: 5 },
+        }
+      : undefined,
+  );
+  protected readonly parecidos = computed(() =>
+    this.daCategoria.hasValue()
+      ? this.daCategoria
+          .value()
+          .itens.filter(({ slug }) => slug !== this.slug())
+          .slice(0, 4)
+      : [],
   );
 
   protected readonly noPedido = computed(() =>

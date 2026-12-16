@@ -1,14 +1,14 @@
 @use '@fontsource-variable/familjen-grotesk';
 
 :root {
-  --tinta: #16302a;
-  --apagado: #4b625c;
-  --mata: #1f6b52;
-  --mata-escura: #17513e;
-  --sol: #f4b93a;
-  --alerta: #b01f36;
-  --neblina: #eaf1ef;
-  --linha: #c5d3cf;
+  --tinta: #1c211f;
+  --apagado: #5c6561;
+  --mata: #1c5a41;
+  --mata-escura: #123f2d;
+  --sol: #f7c04a;
+  --cereja: #b8252c;
+  --neblina: #f3f4f3;
+  --linha: #dde1df;
 }
 
 *,
@@ -22,7 +22,7 @@ body {
   background: #fff;
   color: var(--tinta);
   font-family: 'Familjen Grotesk Variable', system-ui, sans-serif;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.5;
   overflow-wrap: break-word;
 }
@@ -37,11 +37,11 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(1.875rem, 1.4rem + 2.2vw, 3rem);
+  font-size: clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem);
 }
 
 h2 {
-  font-size: 1.375rem;
+  font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
 }
 
 p {
@@ -65,7 +65,7 @@ img {
 
 .largura {
   width: 100%;
-  max-width: 76rem;
+  max-width: 80rem;
   margin-inline: auto;
   padding-inline: clamp(1rem, 4vw, 2rem);
 }
@@ -89,25 +89,8 @@ img {
 }
 
 .problema {
-  color: var(--alerta);
+  color: var(--cereja);
   font-weight: 600;
-}
-
-/* Cada categoria tem a sua cor, no filtro e atrás do produto. */
-[data-categoria] {
-  --fundo: var(--neblina);
-}
-[data-categoria='cafes'] {
-  --fundo: #bfdcec;
-}
-[data-categoria='preparo'] {
-  --fundo: #fbdf9b;
-}
-[data-categoria='xicaras-e-copos'] {
-  --fundo: #bfe3cf;
-}
-[data-categoria='acessorios'] {
-  --fundo: #f7c9cd;
 }
 
 .botao {
@@ -116,8 +99,8 @@ img {
   justify-content: center;
   min-height: 3rem;
   padding: 0.5rem 1.25rem;
-  border: 2px solid var(--mata);
-  border-radius: 0.5rem;
+  border: 1px solid var(--mata);
+  border-radius: 0.25rem;
   background: var(--mata);
   color: #fff;
   font: inherit;
@@ -165,14 +148,61 @@ img {
   width: 100%;
   min-height: 3rem;
   padding: 0.5rem 0.9rem;
-  border: 2px solid var(--tinta);
-  border-radius: 0.5rem;
+  border: 1px solid #8a938f;
+  border-radius: 0.25rem;
   background: #fff;
   color: inherit;
   font: inherit;
 
   &[aria-invalid='true'] {
-    border-color: var(--alerta);
+    border-color: var(--cereja);
+  }
+}
+
+/* Caminho até a página: Início / Cafés / Café Serra Azul */
+.trilha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  color: var(--apagado);
+  font-size: 0.9375rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    text-underline-offset: 0.25em;
+  }
+
+  > * + *::before {
+    content: '/';
+    display: inline-block;
+    padding-inline: 0.6rem;
+    color: #8a938f;
+  }
+}
+
+/* As prateleiras: catálogo e "Mais em…" na página do produto. */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+  }
+
+  @media (min-width: 48rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem 1.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -185,7 +215,7 @@ img {
 }
 
 .esqueleto {
-  border-radius: 0.5rem;
+  border-radius: 0.25rem;
   background: var(--neblina);
   animation: pulsar 1.2s ease-in-out infinite alternate;
 }

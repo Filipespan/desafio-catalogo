@@ -36,8 +36,8 @@ import { ChangeDetectionStrategy, Component, input, model, signal } from '@angul
   styles: `
     .controle {
       display: inline-flex;
-      border: 2px solid var(--tinta);
-      border-radius: 0.5rem;
+      border: 1px solid #8a938f;
+      border-radius: 0.25rem;
       overflow: hidden;
     }
     button,
@@ -74,7 +74,7 @@ import { ChangeDetectionStrategy, Component, input, model, signal } from '@angul
       display: block;
       font-size: 0.9375rem;
       font-weight: 600;
-      color: var(--alerta);
+      color: var(--cereja);
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

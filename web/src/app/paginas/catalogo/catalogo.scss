@@ -1,113 +1,127 @@
-.abertura {
+/* O banner sai da largura da página e encosta nas bordas da janela. */
+.banner {
   display: grid;
-  gap: 1.25rem;
-  margin-bottom: 1.25rem;
+  margin: -1.5rem calc(50% - 50vw) 0;
+  background: var(--mata);
+  color: #fff;
 
-  @media (min-width: 60rem) {
-    grid-template-columns: 1fr 26rem;
-    align-items: end;
-    gap: 3rem;
-    margin-block: 1rem 1.75rem;
+  img {
+    order: -1;
+    width: 100%;
+    height: 13rem;
+    object-fit: cover;
+    object-position: 40% 35%;
   }
-}
 
-.categorias {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  h1 {
+    max-width: 14ch;
+    font-size: clamp(2rem, 1.3rem + 2.7vw, 3.5rem);
+  }
 
-  a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    padding: 0 1rem;
-    border: 2px solid transparent;
-    border-radius: 2rem;
-    background: var(--fundo, var(--neblina));
-    font-weight: 500;
-    text-decoration: none;
+  p {
+    max-width: 36ch;
+    margin: 1rem 0 1.5rem;
+    font-size: 1.125rem;
+  }
 
-    &:hover {
-      border-color: var(--linha);
-    }
+  @media (min-width: 48rem) {
+    grid-template-columns: 5fr 7fr;
 
-    &[aria-current] {
-      border-color: var(--tinta);
-      font-weight: 700;
+    img {
+      order: 0;
+      height: 100%;
+      min-height: clamp(22rem, 36vw, 32rem);
+      max-height: 34rem;
     }
   }
 }
 
-.grade {
+.banner__texto {
+  align-self: center;
+  padding: 1.75rem clamp(1rem, 4vw, 2rem) 2rem;
+
+  @media (min-width: 48rem) {
+    /* Alinha o texto com o logo, qualquer que seja a largura da janela. */
+    padding-left: max(2rem, calc(50vw - 40rem + 2rem));
+  }
+}
+
+.vitrine {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
-  gap: 2rem 1rem;
-  margin: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 1.25rem 0 2.5rem;
   padding: 0;
   list-style: none;
 
-  @media (min-width: 45rem) {
-    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-    gap: 2.5rem 1.5rem;
+  a {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+
+    &:hover span {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
   }
+
+  img {
+    width: 100%;
+    aspect-ratio: 1;
+    margin-bottom: 0.5rem;
+    object-fit: cover;
+  }
+
+  @media (min-width: 48rem) {
+    gap: 1.5rem;
+    margin-block: 2.5rem 3.5rem;
+
+    a {
+      font-size: 1.125rem;
+      text-align: left;
+    }
+
+    img {
+      aspect-ratio: 8 / 5;
+      margin-bottom: 0.75rem;
+    }
+  }
+}
+
+.grade,
+app-recado {
+  margin-top: 1.25rem;
 }
 
 .vaga {
   aspect-ratio: 3 / 4;
 }
 
-.produto {
-  position: relative;
-  display: flex;
-  flex-direction: column;
+.balcao {
+  display: grid;
+  margin-top: 4rem;
+  background: var(--neblina);
 
-  h2 {
-    margin-top: 0.75rem;
-    font-size: 1.0625rem;
-    font-weight: 600;
-    letter-spacing: -0.005em;
-    line-height: 1.25;
+  img {
+    width: 100%;
+    height: 100%;
+    max-height: 22rem;
+    object-fit: cover;
   }
 
-  /* O link do nome cobre o cartão todo; o botão fica por cima dele. */
-  h2 a {
-    text-decoration: none;
-
-    &::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-    }
+  > div {
+    align-self: center;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
   }
 
-  &:hover h2 a {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+  p {
+    margin: 0.75rem 0 1.5rem;
   }
 
-  .botao {
-    position: relative;
-    margin-top: auto;
+  @media (min-width: 48rem) {
+    grid-template-columns: 1fr 1fr;
   }
-}
-
-.produto__foto {
-  padding: 12%;
-  border-radius: 0.5rem;
-  background: var(--fundo);
-}
-
-.produto__preco {
-  margin: 0.25rem 0 0;
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-.produto__estoque {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 0.5rem;
-  margin: 0 0 0.75rem;
-  font-size: 0.9375rem;
 }

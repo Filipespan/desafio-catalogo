@@ -10,7 +10,7 @@
       >
       <button type="button" (click)="sair()">Sair</button>
     } @else {
-      <span>Você está como <strong>cliente</strong></span>
+      <span>Compre sem criar conta<span class="so-tela-larga">: só nome e telefone</span></span>
       <a routerLink="/vendedor/entrar">Sou vendedor</a>
     }
   </div>
@@ -18,58 +18,104 @@
 
 <header class="topo">
   <div class="largura topo__linha">
-    <a class="marca" routerLink="/" aria-label="Pé de Serra, ir para o catálogo">
-      <img src="favicon.svg" alt="" width="36" height="36" />
+    <a class="marca" routerLink="/" aria-label="Pé de Serra, ir para o início">
+      <svg viewBox="0 0 42 26" width="42" height="26" aria-hidden="true">
+        <path d="M0 26 14 3l9 14 6-8 13 17z" fill="currentColor" />
+      </svg>
       <span>Pé de Serra</span>
     </a>
 
-    <nav aria-label="Principal">
+    <app-campo-de-busca
+      class="topo__busca"
+      role="search"
+      campoId="busca-da-loja"
+      destino="/"
+      rotulo="Buscar produtos"
+      exemplo="Buscar café, moedor, caneca…"
+      [semRotulo]="true"
+      [valor]="filtros().busca ?? ''"
+    />
+
+    <nav class="atalhos" aria-label="Pedidos">
+      <a
+        [routerLink]="sessao.ehVendedor() ? '/vendedor/pedidos' : '/meus-pedidos'"
+        routerLinkActive
+        ariaCurrentWhenActive="page"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.5 8h5M9.5 12h5" />
+        </svg>
+        <span>{{ sessao.ehVendedor() ? 'Pedidos' : 'Meus pedidos' }}</span>
+      </a>
+      <a
+        routerLink="/pedido"
+        routerLinkActive
+        ariaCurrentWhenActive="page"
+        [attr.aria-label]="'Seu pedido, itens: ' + carrinho.totalDeItens()"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M5 8h14l1 13H4zM9 8V6a3 3 0 0 1 6 0v2" />
+        </svg>
+        <span>Seu pedido</span>
+        @if (carrinho.totalDeItens(); as total) {
+          <b>{{ total }}</b>
+        }
+      </a>
+    </nav>
+  </div>
+
+  <nav class="categorias" aria-label="Categorias">
+    <div class="largura">
       <a
         routerLink="/"
-        routerLinkActive="ativo"
-        ariaCurrentWhenActive="page"
-        [routerLinkActiveOptions]="{
-          paths: 'exact',
-          queryParams: 'ignored',
-          fragment: 'ignored',
-          matrixParams: 'ignored',
-        }"
-        >Catálogo</a
+        [queryParams]="{ busca: filtros().busca }"
+        [attr.aria-current]="filtros().noCatalogo && !filtros().categoria ? 'true' : null"
+        >Todos os produtos</a
       >
-      @if (sessao.ehVendedor()) {
-        <a routerLink="/vendedor/pedidos" routerLinkActive="ativo" ariaCurrentWhenActive="page"
-          >Pedidos</a
-        >
-      } @else {
-        <a routerLink="/meus-pedidos" routerLinkActive="ativo" ariaCurrentWhenActive="page"
-          >Meus pedidos</a
+      @for (opcao of categorias.lista(); track opcao.slug) {
+        <a
+          routerLink="/"
+          [queryParams]="{ busca: filtros().busca, categoria: opcao.slug }"
+          [attr.aria-current]="filtros().categoria === opcao.slug ? 'true' : null"
+          >{{ opcao.nome }}</a
         >
       }
-    </nav>
-
-    <a
-      class="sacola"
-      routerLink="/pedido"
-      [attr.aria-label]="'Ver pedido, itens: ' + carrinho.totalDeItens()"
-    >
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-        <path
-          d="M5 8h14l1 13H4L5 8Zm4 0V6a3 3 0 0 1 6 0v2"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linejoin="round"
-        />
-      </svg>
-      <span>Pedido</span>
-      <b>{{ carrinho.totalDeItens() }}</b>
-    </a>
-  </div>
+    </div>
+  </nav>
 </header>
 
 <main #conteudo id="conteudo" class="largura" tabindex="-1">
   <router-outlet />
 </main>
+
+<footer class="rodape">
+  <div class="largura rodape__colunas">
+    <div>
+      <p class="rodape__marca">Pé de Serra</p>
+      <p>Cafés, xícaras e tudo para preparar, para casa e para cafeterias.</p>
+    </div>
+    <nav aria-labelledby="rodape-produtos">
+      <h2 id="rodape-produtos">Produtos</h2>
+      <a routerLink="/">Todos os produtos</a>
+      @for (opcao of categorias.lista(); track opcao.slug) {
+        <a routerLink="/" [queryParams]="{ categoria: opcao.slug }">{{ opcao.nome }}</a>
+      }
+    </nav>
+    <nav aria-labelledby="rodape-pedidos">
+      <h2 id="rodape-pedidos">Pedidos</h2>
+      <a routerLink="/pedido">Seu pedido</a>
+      @if (sessao.ehVendedor()) {
+        <a routerLink="/vendedor/pedidos">Todos os pedidos</a>
+      } @else {
+        <a routerLink="/meus-pedidos">Meus pedidos</a>
+        <a routerLink="/vendedor/entrar">Entrar como vendedor</a>
+      }
+    </nav>
+  </div>
+  <div class="largura rodape__nota">
+    <p>Loja fictícia, feita para um desafio técnico. Fotos: Unsplash.</p>
+  </div>
+</footer>
 
 <div class="aviso" role="status">
   @if (aviso.mensagem(); as mensagem) {
