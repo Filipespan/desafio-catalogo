@@ -10,6 +10,10 @@ clientes e consulta todos.
 
 As escolhas estão explicadas em [DECISOES.md](DECISOES.md).
 
+![Página inicial da loja no computador](imagens-readme/inicio.webp)
+
+![No celular: página inicial, produto, pedido e confirmação](imagens-readme/celular.webp)
+
 ## Rodar
 
 Precisa só do [Docker](https://www.docker.com/products/docker-desktop/) aberto. Na pasta do projeto:
