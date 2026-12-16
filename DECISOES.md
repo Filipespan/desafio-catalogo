@@ -42,7 +42,7 @@ Pedido, itens e baixa do estoque ficam em uma transação: ou grava tudo, ou nad
 | **Do que precisa** | comprar rápido, sem criar conta, e achar o pedido depois | responder na hora quanto tem e montar o pedido de outra pessoa |
 | **O que foi feito** | compra sem login, link do pedido e "Meus pedidos" | estoque exato e código do produto na lista, pedido registrado no nome dele e consulta de todos os pedidos |
 
-A faixa do topo mostra o perfil atual, e fica amarela para o vendedor. O login é conferido pela API:
+Quando o vendedor entra, a faixa do topo fica amarela e mostra o nome dele. O login é conferido pela API:
 se fosse só um botão na tela, qualquer pessoa veria nome e telefone dos clientes.
 
 O cliente vê só "Em estoque", ou "Últimas 4 unidades" quando falta pouco. A tela esconde o número, mas a
@@ -62,15 +62,17 @@ API ainda envia, porque o carrinho precisa dele para limitar a quantidade.
 ## Tempo
 
 Cerca de 1 hora de sessões com o assistente de IA, em 15/12/2026, para desenho, código, testes e
-documentação.
+documentação. Na noite do mesmo dia, mais uma sessão só para o visual.
 
 ## Onde usei IA
 
-Usei o Claude Code, e ele escreveu a maior parte do projeto: código, testes, ilustrações dos produtos e o
-rascunho destes documentos.
+Usei o Claude Code, e ele escreveu a maior parte do projeto: código, testes, visual das telas, rótulos
+dos cafés e o rascunho destes documentos. As fotos não são de IA: vêm do Unsplash, com os créditos em
+[FOTOS.md](FOTOS.md).
 
 Eu escolhi o Angular e aprovei o desenho antes do código: a loja, os dois perfis, as tabelas e as regras
-do pedido. A escolha do Express no lugar do NestJS foi sugestão da IA, que eu aceitei.
+do pedido. A escolha do Express no lugar do NestJS foi sugestão da IA, que eu aceitei. Não gostei do
+primeiro visual e pedi para refazer com cara de loja, com base em lojas reais de café.
 
 O que foi feito para conferir o resultado: testes automáticos das regras, o fluxo completo em três
 larguras de tela e a simulação de falta de estoque, clique duplo e API fora do ar.

@@ -128,3 +128,5 @@ api/src       pedidos, produtos, sessao (login) e seed
 api/testes    testes da API
 web/src/app   core (carrinho, sessão), ui (peças reutilizadas) e paginas
 ```
+
+As fotos são do Unsplash. Os créditos estão em [FOTOS.md](FOTOS.md).
